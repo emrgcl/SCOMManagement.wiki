@@ -1,6 +1,5 @@
-# Updating Agents
 
-# Updating using PSremoting
+## Updating using PSremoting
 Following line updates the agent to UR7 using PSSession
 ```powershell
 
@@ -13,7 +12,7 @@ Following line gets the latest success event for agent update using pssesion
 Invoke-Command -session $2016rtms -ScriptBlock {Get-EventLog -LogName Application -Source MsiInstaller -InstanceId 1022 -Message *System?Center?2016?Operations?Manager?Update?Rollup ?7* -Newest 1 | Select-Object -Property TimeGenerated,Message}
 ```
 
-# Update using Scom Management pack by Kevin Holman
+## Update using Scom Management pack by Kevin Holman
 
 The following example filters specific agent versions to apply and installs using credentials. If you need to run with localsystem you can comment out the *$cred* line and remove the -taskcredential parameter in the *Start-SCOMtask* line.
 
