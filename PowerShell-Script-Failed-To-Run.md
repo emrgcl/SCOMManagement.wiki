@@ -1,4 +1,4 @@
-# Finding out the Workflows Generated issues
+## Finding out the Workflows Generated issues
 
 The following script parses the Alert Description using a regex to grab the workflow name.
 
@@ -31,6 +31,7 @@ Count Name
  
 ```
 
+## Finding out the Workflows Generated issues with Servers
 The following script  is very similar to the above but this time also includes per computer count in the groups.
 
 ```PowerShell

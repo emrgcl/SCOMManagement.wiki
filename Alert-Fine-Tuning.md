@@ -1,4 +1,4 @@
-# Top 20 Alerts 
+## Top 20 Alerts 
 
 The ones with the IsMonitorAlert true needs to be closed by resetting the monitor.
 
@@ -33,7 +33,7 @@ Count AlertName                                                                 
     1 Health Service Heartbeat Failure                                                  True          
 ```
 
-# Alert Counts Per Day
+## Alert Counts Per Day
 
 You can check the selected alert distribution by day and decide if the high amount is due to an opeation at a specific day.
 
@@ -62,7 +62,7 @@ Name       Count
 2020-11-03     1
 ```
 
-# Which servers are generating the selected alert?
+## Which servers are generating the selected alert?
 
 We can determine if theres one or more problematic servers generating this alert so that to focus on.
 
@@ -78,5 +78,5 @@ Server1         50
 Server2         1
 Server3         1
 Server4         1
-
+```
 
