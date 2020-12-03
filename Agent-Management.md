@@ -18,15 +18,6 @@ get-service -Name HealthService | Restart-Service -Verbose
 Invoke-Command -ScriptBlock $AddScriptBlock -ComputerName $ProblemDCs
 ```
 
-## Agents Health
-Returns the unhealthy Health Service Watchers
-
-```powershell
- 
-Get-SCOMClass -DisplayName "Health Service Watcher" | Get-SCOMClassInstance | where {$_.HealthState -eq 'Error'}
- 
-```
-
 ## Agent and Gateway Failover
 The following line lists scom Gateways with their failover servers.
 ```powershell
@@ -43,3 +34,11 @@ Get-SCOMAgent | select-object -Property DisplayName, PrimaryManagementServerName
 
 ```
 
+## Figure out Connected agents
+Run the below line on the management server to figure out which agents are connected.
+
+```powershell
+
+ Get-NetTCPConnection -LocalPort 5723 | Format-Table -Property @{Name="LocalDNS";Expression={(resolve-dnsname $_.LocalAddress).NameHost}},LocalPort,@{Name="RemoteDNS";Expression={(resolve-dnsname $_.RemoteAddress).NameHost}},RemotePort,@{Name="ProcessName";Expression={(Get-Process -PID ($_.OwningProcess)).Name}},state 
+ 
+ ```
