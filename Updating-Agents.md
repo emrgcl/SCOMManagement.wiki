@@ -29,6 +29,6 @@ $cred = Get-Credential
 $Task = Get-SCOMTask -DisplayName "Execute any PowerShell"
 $UpdateHelpers = get-scomclass | where {$_.Name -eq 'SCOM.Management.Agent.Class'} |Get-SCOMClassInstance | `
 where { ($_.'[SCOM.Management.Agent.Class].AgentVersion'.Value) -in @('8.0.10918.0','8.0.11025.0') -and $_.IsAvailable -eq $true}
-$result = Start-SCOMTask -Task $Task -Instance $UpdateHelpers -Override $Overrides-TaskCredentials $cred 
+$result = Start-SCOMTask -Task $Task -Instance $UpdateHelpers -Override $Overrides -TaskCredentials $cred 
 ```
 
