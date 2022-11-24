@@ -79,4 +79,10 @@ Server2         1
 Server3         1
 Server4         1
 ```
-
+Run the following to see the alert counts per hour for the selected date.
+```PowerShell
+$Alerts = Get-SCOMAlert
+$Perfalerts = $Alerts | where {$_.Name -like '*Performance data collection process unable to write data*'}
+$HourofDay = @{Name='HourofDay';Expression={$_.TimeRaised.hour}}
+$Perfalerts | where {$_.TimeRaised.ToShortDateString() -eq '19.11.2022'} | Select-Object $HourofDay| Group-Object -Property HourofDay -NoElement | ft
+```
